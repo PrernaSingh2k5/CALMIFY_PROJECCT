@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+ <html lang="en">
+   <head>
+ <meta charset="utf-8" /> 
+ <meta name="viewport" content="width=device-width, initial-scale=1" /> <title>Chatbot</title> 
+ <link rel="stylesheet" href="chatbot.css" />
+ </head>
+ <body>
+   <div class="container"> this my chatbot's html
+     <h1>Hello All!!</h1>
+   <h2>I am here to help you 24x7.</h2> 
+  </div>
+  <!-- Chat messages --> 
+   <main class="chat-container" aria-live="polite">
+  </main>
+  <!-- Input area --> <div class="prompt-area"> 
+    <input type="text" id="prompt" placeholder="Ask
+     Something....." autocomplete="off" /> 
+     <button id="btn" aria-label="Send"> 
+    <img src="arrow-icon.svg" alt="send" width="20" height="20" />
+ </button> 
+</div>
+ 
+<!-- CryptoJS (classic, not module) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<!-- Your Firebase module + chatbot.js -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBdQzWuMs7awBzUKQUV3fkDXxjmgrYWXdM",
+    authDomain: "chatbotclam.firebaseapp.com",
+    projectId: "chatbotclam",
+    storageBucket: "chatbotclam.firebasestorage.app",
+    messagingSenderId: "20783000657",
+    appId: "1:20783000657:web:066692ee83e93368849c70"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Now CryptoJS is available globally
+  window.saveChatToFirebase = async function(sender, message) {
+    try {
+      const encrypted = CryptoJS.AES.encrypt(message, "CalmifySecretKey123").toString();
+      await addDoc(collection(db, "chatbotMessages"), {
+        sender,
+        message: encrypted,
+        createdAt: serverTimestamp(),
+      });
+      console.log("✅ Message saved to Firebase (encrypted)");
+    } catch (error) {
+      console.error("🔥 Error saving chat:", error);
+    }
+  };
+</script>
+
+<script type="module" src="chatbot.js"></script>
+
+
+
+
+  
+  <script src="chatbot.js"></script>
+</body>
+</html>
